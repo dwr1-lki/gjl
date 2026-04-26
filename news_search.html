@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>最新最热新闻搜索</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html, body {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: #f5f5f5;
+            overflow-x: hidden;
+        }
+        body {
+            min-height: 100vh;
+        }
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="flex items-center justify-between px-4 py-3">
+            <a href="index.html" class="flex items-center">
+                <i class="fa fa-arrow-left text-lg mr-2"></i>
+                <span class="text-primary text-lg font-bold">新闻搜索</span>
+            </a>
+        </div>
+    </header>
+    
+    <div class="px-4 py-4">
+        <div class="search-container bg-white rounded-xl shadow-md p-4">
+            <div class="flex">
+                <input type="text" id="search-input" placeholder="搜索最新最热新闻" class="flex-1 px-4 py-3 rounded-l-lg border border-gray-300 focus:outline-none focus:border-blue-500">
+                <button id="search-button" class="bg-blue-500 hover:bg-blue-600 text-white font-medium py-3 px-6 rounded-r-lg transition-colors">
+                    <i class="fa fa-search"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="hot-news mt-6">
+            <h2 class="text-lg font-bold text-gray-700 mb-4 flex items-center">
+                <i class="fa fa-fire text-red-500 mr-2"></i>热门新闻
+            </h2>
+            <ul class="space-y-3">
+                <li class="bg-white p-3 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                    <a href="#" class="block text-sm">热门新闻1：标题内容</a>
+                </li>
+                <li class="bg-white p-3 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                    <a href="#" class="block text-sm">热门新闻2：标题内容</a>
+                </li>
+                <li class="bg-white p-3 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                    <a href="#" class="block text-sm">热门新闻3：标题内容</a>
+                </li>
+                <li class="bg-white p-3 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                    <a href="#" class="block text-sm">热门新闻4：标题内容</a>
+                </li>
+                <li class="bg-white p-3 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                    <a href="#" class="block text-sm">热门新闻5：标题内容</a>
+                </li>
+                <li class="bg-white p-3 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                    <a href="#" class="block text-sm">热门新闻6：标题内容</a>
+                </li>
+                <li class="bg-white p-3 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                    <a href="#" class="block text-sm">热门新闻7：标题内容</a>
+                </li>
+                <li class="bg-white p-3 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                    <a href="#" class="block text-sm">热门新闻8：标题内容</a>
+                </li>
+                <li class="bg-white p-3 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                    <a href="#" class="block text-sm">热门新闻9：标题内容</a>
+                </li>
+                <li class="bg-white p-3 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                    <a href="#" class="block text-sm">热门新闻10：标题内容</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css"></script>
+    <script>
+        const newsTitles = [
+            "突发：科技巨头发布全新产品",
+            "经济增长超预期，股市创新高",
+            "体育赛事爆出冷门结果",
+            "环保行动取得重大进展",
+            "教育改革引发广泛讨论",
+            "医疗领域取得新突破",
+            "文化艺术活动精彩纷呈",
+            "旅游热门目的地推荐",
+            "美食节即将盛大开幕",
+            "时尚潮流新趋势揭晓",
+            "科技前沿：人工智能新应用",
+            "全球气候峰会达成重要协议",
+            "交通领域重大变革即将来临",
+            "农业新技术助力丰收",
+            "娱乐明星新动态曝光"
+        ];
+
+        function randomizeNewsTitles() {
+            const newsItems = document.querySelectorAll('.hot-news li a');
+            newsItems.forEach(item => {
+                const randomIndex = Math.floor(Math.random() * newsTitles.length);
+                item.textContent = `热门新闻：${newsTitles[randomIndex]}`;
+            });
+        }
+
+        window.onload = randomizeNewsTitles;
+    </script>
+</body>
+</html>

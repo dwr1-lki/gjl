@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>请先下载软件</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html, body {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      background-color: #f7fafc;
+      overflow-x: hidden;
+    }
+    body {
+      min-height: 100vh;
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-neutral-100 text-neutral-800 font-sans flex justify-center items-center h-screen">
+  <div class="text-center px-4">
+    <div class="bg-white rounded-xl shadow-lg p-8">
+      <div class="w-20 h-20 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+        <i class="fa fa-download text-secondary text-3xl"></i>
+      </div>
+      <h1 class="text-xl font-bold mb-4 text-center">请先下载软件然后查看详情</h1>
+      <a href="software_download.html" class="inline-block bg-primary text-white px-8 py-3 rounded-lg hover:bg-primary/90 transition-colors font-bold text-base border-2 border-blue-500">下载软件</a>
+      <p class="text-xs text-neutral-500 mt-4">下载后即可查看完整内容</p>
+    </div>
+  </div>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+</body>
+</html>

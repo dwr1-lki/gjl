@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>突发：全球领导人峰会将于下周在日内瓦召开</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <style>
+    html, body {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      background-color: #f7fafc;
+      overflow-x: hidden;
+    }
+    body {
+      min-height: 100vh;
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="bg-white shadow-md sticky top-0 z-50">
+    <div class="flex items-center justify-between px-4 py-3">
+      <a href="index.html" class="flex items-center">
+        <i class="fa fa-arrow-left text-lg mr-2"></i>
+        <span class="text-primary text-lg font-bold">环球新闻</span>
+      </a>
+    </div>
+  </header>
+  
+  <div class="px-4 py-4">
+    <h1 class="text-xl font-bold mb-4">突发：全球领导人峰会将于下周在日内瓦召开</h1>
+    
+    <div class="author-info flex items-center mb-4">
+      <img src="11.webp" alt="作者头像" class="w-10 h-10 rounded-full mr-3">
+      <div>
+        <p class="text-sm font-medium">记者张三</p>
+        <p class="text-xs text-neutral-500">刚刚发布</p>
+      </div>
+    </div>
+    
+    <div class="article-content">
+      <p class="text-sm text-neutral-700 leading-relaxed mb-4">据可靠消息，全球领导人峰会将于下周在瑞士日内瓦召开。此次峰会由联合国发起，旨在汇聚全球各国领导人，共同探讨当前国际社会面临的一系列重大问题。近年来，全球在气候变化、国际贸易摩擦、公共卫生安全等方面面临诸多挑战，此次峰会将为各国提供一个开放、平等的交流平台，以寻求共同的解决方案。</p>
+      
+      <img src="11.webp" alt="峰会现场示意图" class="w-full h-auto rounded-lg mb-4">
+      
+      <p class="text-sm text-neutral-700 leading-relaxed mb-4">峰会预计将围绕气候变化、国际贸易、全球安全等核心议题展开深入讨论。在气候变化方面，各国将商讨如何进一步落实《巴黎协定》，制定更具雄心的减排目标。在国际贸易领域，将探讨如何消除贸易壁垒，促进全球贸易的公平与繁荣。关于全球安全问题，各国领导人将分享各自的观点和经验，共同应对恐怖主义、网络安全等威胁，寻求共同的解决方案。</p>
+      
+      <p class="text-sm text-neutral-700 leading-relaxed">此次峰会的召开，标志着国际社会在应对全球性挑战方面迈出了重要一步。它不仅为各国提供了一个增进互信、加强合作的契机，也为全球可持续发展指明了方向。我们将持续关注峰会的进展，并为您带来最新报道。</p>
+    </div>
+    
+    <div class="comment-section mt-6 border-t pt-4">
+      <h3 class="text-lg font-semibold mb-3">发表评论</h3>
+      <form class="comment-form">
+        <textarea class="w-full p-3 border border-gray-300 rounded-lg mb-3 text-sm" rows="3" placeholder="写下你的评论..."></textarea>
+        <button type="button" onclick="submitComment()" class="bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition-colors font-medium">提交评论</button>
+      </form>
+      
+      <div class="existing-comments mt-4">
+        <h4 class="text-base font-semibold mb-2">已有评论</h4>
+        <div class="comment-item border-b pb-3 mb-3">
+          <p class="text-sm text-neutral-600">用户1：这是一条示例评论。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    function submitComment() {
+      alert('评论成功');
+    }
+  </script>
+</body>
+</html>

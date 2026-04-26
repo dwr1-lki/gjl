@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>环球新闻 - 最新资讯，全球视野</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1a365d',
+            secondary: '#c53030',
+            neutral: {
+              100: '#f7fafc',
+              200: '#edf2f7',
+              300: '#e2e8f0',
+              400: '#cbd5e0',
+              500: '#a0aec0',
+              600: '#718096',
+              700: '#4a5568',
+              800: '#2d3748',
+              900: '#1a202c',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Merriweather', 'Georgia', 'serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .text-shadow-lg {
+        text-shadow: 0 4px 8px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.08);
+      }
+      .transition-custom {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+    }
+  </style>
+  
+  <style>
+    html, body {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      background-color: #f7fafc;
+      overflow-x: hidden;
+    }
+    body {
+      min-height: 100vh;
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-neutral-100 text-neutral-800 font-sans">
+  <header class="sticky top-0 z-50 bg-white shadow-md transition-all duration-300">
+    <div class="bg-primary text-white text-center py-1.5 text-xs">
+      <p class="truncate">突发：全球领导人峰会将于下周在日内瓦召开 <a href="global_leader_summit.html" class="underline ml-1">了解更多</a></p>
+    </div>
+    
+    <div class="px-4 py-3">
+      <div class="flex justify-between items-center">
+        <a href="#home" class="flex items-center">
+          <span class="text-primary text-xl font-bold">环球新闻</span>
+        </a>
+        
+        <nav class="hidden">
+          <a href="#home" class="font-medium text-primary">首页</a>
+          <a href="#domestic-news" class="font-medium text-neutral-600">国内</a>
+          <a href="#international-news" class="font-medium text-neutral-600">国际</a>
+          <a href="#finance" class="font-medium text-neutral-600">财经</a>
+          <a href="#tech" class="font-medium text-neutral-600">科技</a>
+          <a href="#sports" class="font-medium text-neutral-600">体育</a>
+          <a href="#entertainment" class="font-medium text-neutral-600">娱乐</a>
+          <a href="#video" class="font-medium text-neutral-600">视频</a>
+        </nav>
+        
+        <div class="flex items-center space-x-3">
+          <a href="news_search.html"><button class="text-neutral-600 hover:text-primary transition-colors">
+            <i class="fa fa-search text-lg text-blue-500"></i>
+          </button></a>
+          <button class="text-neutral-600 hover:text-primary transition-colors" id="mobile-menu-button">
+            <i class="fa fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="bg-white shadow-lg absolute w-full left-0 top-full transform -translate-y-full opacity-0 transition-all duration-300 pointer-events-none" id="mobile-menu">
+      <div class="px-4 py-3">
+        <nav class="flex flex-col space-y-2">
+          <a href="#home" class="font-medium text-primary py-2 border-b border-neutral-200">首页</a>
+          <a href="#domestic-news" class="font-medium text-neutral-600 py-2 border-b border-neutral-200">国内</a>
+          <a href="#international-news" class="font-medium text-neutral-600 py-2 border-b border-neutral-200">国际</a>
+          <a href="#finance" class="font-medium text-neutral-600 py-2 border-b border-neutral-200">财经</a>
+          <a href="#tech" class="font-medium text-neutral-600 py-2 border-b border-neutral-200">科技</a>
+          <a href="#sports" class="font-medium text-neutral-600 py-2 border-b border-neutral-200">体育</a>
+          <a href="#entertainment" class="font-medium text-neutral-600 py-2 border-b border-neutral-200">娱乐</a>
+          <a href="#video" class="font-medium text-neutral-600 py-2">视频</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="px-4 py-4">
+    <section class="mb-6">
+      <div class="space-y-4">
+        <div class="bg-white rounded-lg overflow-hidden shadow-md">
+          <div class="relative h-48">
+            <img src="https://picsum.photos/800/400?random=1" alt="全球气候峰会现场" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+              <span class="inline-block px-2 py-0.5 bg-secondary text-white text-xs font-semibold rounded-full mb-2">头条</span>
+              <h2 class="text-lg font-bold mb-1 text-shadow-lg">全球气候峰会达成历史性协议，195个国家承诺减排</h2>
+              <div class="flex items-center">
+                <img src="https://picsum.photos/40/40?random=101" alt="李明记者" class="w-8 h-8 rounded-full mr-2">
+                <div>
+                  <p class="text-xs font-medium">李明</p>
+                  <p class="text-xs text-white/70">2小时前</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-white rounded-lg overflow-hidden shadow-md">
+            <div class="relative h-28">
+              <img src="https://picsum.photos/400/200?random=2" alt="经济论坛" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+              <div class="absolute bottom-0 left-0 p-3 text-white">
+                <span class="inline-block px-1.5 py-0.5 bg-primary text-white text-xs font-semibold rounded-full mb-1">财经</span>
+                <h3 class="text-xs font-bold text-shadow">央行宣布新一轮金融支持实体经济措施</h3>
+              </div>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-lg overflow-hidden shadow-md">
+            <div class="relative h-28">
+              <img src="https://picsum.photos/400/200?random=3" alt="科技大会" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+              <div class="absolute bottom-0 left-0 p-3 text-white">
+                <span class="inline-block px-1.5 py-0.5 bg-primary text-white text-xs font-semibold rounded-full mb-1">科技</span>
+                <h3 class="text-xs font-bold text-shadow">国产大模型技术取得重大突破</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <div class="space-y-6">
+      <section>
+        <div class="flex justify-between items-center mb-4">
+          <h2 id="domestic-news" class="text-lg font-bold text-neutral-800 flex items-center">
+            <span class="w-1 h-4 bg-secondary mr-2"></span>国内要闻
+          </h2>
+          <a href="check_more.html" class="text-secondary text-xs font-medium">查看更多</a>
+        </div>
+        
+        <div class="space-y-3">
+          <article class="bg-white p-3 rounded-lg shadow-sm">
+            <div class="flex gap-3">
+              <img src="https://picsum.photos/300/200?random=4" alt="国内新闻" class="w-24 h-20 object-cover rounded-lg flex-shrink-0">
+              <div class="flex-1 min-w-0">
+                <span class="inline-block px-1.5 py-0.5 bg-neutral-200 text-primary text-xs font-semibold rounded-full mb-1">时政</span>
+                <h3 class="text-sm font-bold line-clamp-2">国务院发布《数字经济发展规划》，明确未来五年发展目标</h3>
+                <p class="text-xs text-neutral-500 mt-2">3小时前 · 2.5k阅读</p>
+              </div>
+            </div>
+          </article>
+          
+          <article class="bg-white p-3 rounded-lg shadow-sm">
+            <div class="flex gap-3">
+              <img src="https://picsum.photos/300/200?random=5" alt="国内新闻" class="w-24 h-20 object-cover rounded-lg flex-shrink-0">
+              <div class="flex-1 min-w-0">
+                <span class="inline-block px-1.5 py-0.5 bg-neutral-200 text-primary text-xs font-semibold rounded-full mb-1">社会</span>
+                <h3 class="text-sm font-bold line-clamp-2">全国铁路6月20日起实行新的列车运行图，增开多趟高铁</h3>
+                <p class="text-xs text-neutral-500 mt-2">5小时前 · 1.8k阅读</p>
+              </div>
+            </div>
+          </article>
+          
+          <article class="bg-white p-3 rounded-lg shadow-sm">
+            <div class="flex gap-3">
+              <img src="https://picsum.photos/300/200?random=6" alt="国内新闻" class="w-24 h-20 object-cover rounded-lg flex-shrink-0">
+              <div class="flex-1 min-w-0">
+                <span class="inline-block px-1.5 py-0.5 bg-neutral-200 text-primary text-xs font-semibold rounded-full mb-1">教育</span>
+                <h3 class="text-sm font-bold line-clamp-2">教育部：进一步扩大研究生招生规模，优化培养结构</h3>
+                <p class="text-xs text-neutral-500 mt-2">8小时前 · 3.2k阅读</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      
+      <section>
+        <div class="flex justify-between items-center mb-4">
+          <h2 id="international-news" class="text-lg font-bold text-neutral-800 flex items-center">
+            <span class="w-1 h-4 bg-secondary mr-2"></span>国际新闻
+          </h2>
+          <a href="check_more.html" class="text-secondary text-xs font-medium">查看更多</a>
+        </div>
+        
+        <div class="space-y-3">
+          <article class="bg-white p-3 rounded-lg shadow-sm">
+            <div class="flex gap-3">
+              <img src="https://picsum.photos/300/200?random=7" alt="国际新闻" class="w-24 h-20 object-cover rounded-lg flex-shrink-0">
+              <div class="flex-1 min-w-0">
+                <span class="inline-block px-1.5 py-0.5 bg-neutral-200 text-primary text-xs font-semibold rounded-full mb-1">外交</span>
+                <h3 class="text-sm font-bold line-clamp-2">两国领导人会晤，就经贸合作达成多项共识</h3>
+                <p class="text-xs text-neutral-500 mt-2">10小时前 · 4.1k阅读</p>
+              </div>
+            </div>
+          </article>
+          
+          <article class="bg-white p-3 rounded-lg shadow-sm">
+            <div class="flex gap-3">
+              <img src="https://picsum.photos/300/200?random=8" alt="国际新闻" class="w-24 h-20 object-cover rounded-lg flex-shrink-0">
+              <div class="flex-1 min-w-0">
+                <span class="inline-block px-1.5 py-0.5 bg-neutral-200 text-primary text-xs font-semibold rounded-full mb-1">军事</span>
+                <h3 class="text-sm font-bold line-clamp-2">联合国安理会通过决议，呼吁各方保持克制</h3>
+                <p class="text-xs text-neutral-500 mt-2">12小时前 · 5.7k阅读</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      
+      <div class="bg-white rounded-lg shadow-sm p-4">
+        <script>
+            function toggleTagColor(element) {
+                if (element.style.color === 'red') {
+                    element.style.color = 'black';
+                } else {
+                    element.style.color = 'red';
+                }
+            }
+        </script>
+        <h3 class="text-base font-bold mb-3 flex items-center">
+          <i class="fa fa-tags text-secondary mr-2"></i>热门标签
+        </h3>
+        <div class="flex flex-wrap gap-2">
+          <a href="#" class="px-2 py-1 bg-neutral-100 hover:bg-secondary hover:text-white text-neutral-700 rounded-full text-xs transition-colors" onclick="toggleTagColor(this)">#气候变化</a>
+          <a href="#" class="px-2 py-1 bg-neutral-100 hover:bg-secondary hover:text-white text-neutral-700 rounded-full text-xs transition-colors">#数字经济</a>
+          <a href="#" class="px-2 py-1 bg-neutral-100 hover:bg-secondary hover:text-white text-neutral-700 rounded-full text-xs transition-colors">#人工智能</a>
+          <a href="#" class="px-2 py-1 bg-neutral-100 hover:bg-secondary hover:text-white text-neutral-700 rounded-full text-xs transition-colors">#教育改革</a>
+          <a href="#" class="px-2 py-1 bg-neutral-100 hover:bg-secondary hover:text-white text-neutral-700 rounded-full text-xs transition-colors">#国际贸易</a>
+          <a href="#" class="px-2 py-1 bg-neutral-100 hover:bg-secondary hover:text-white text-neutral-700 rounded-full text-xs transition-colors">#科技创新</a>
+          <a href="#" class="px-2 py-1 bg-neutral-100 hover:bg-secondary hover:text-white text-neutral-700 rounded-full text-xs transition-colors">#公共卫生</a>
+          <a href="#" class="px-2 py-1 bg-neutral-100 hover:bg-secondary hover:text-white text-neutral-700 rounded-full text-xs transition-colors">#体育赛事</a>
+        </div>
+      </div>
+      
+      <div class="bg-white rounded-lg shadow-sm p-4">
+        <h3 class="text-base font-bold mb-3 flex items-center">
+          <i class="fa fa-fire text-secondary mr-2"></i>热门新闻
+        </h3>
+        <div class="space-y-3">
+          <a href="#" class="flex gap-2">
+            <span class="w-6 h-6 bg-secondary text-white rounded-full flex items-center justify-center text-xs font-bold">1</span>
+            <div>
+              <h4 class="text-sm font-medium">专家解读：如何看待当前经济形势与政策走向</h4>
+              <p class="text-xs text-neutral-500">2.3万阅读</p>
+            </div>
+          </a>
+          <a href="#" class="flex gap-2">
+            <span class="w-6 h-6 bg-neutral-200 text-neutral-700 rounded-full flex items-center justify-center text-xs font-bold">2</span>
+            <div>
+              <h4 class="text-sm font-medium">最新研究：空气污染每年导致全球数百万人过早死亡</h4>
+              <p class="text-xs text-neutral-500">1.8万阅读</p>
+            </div>
+          </a>
+          <a href="#" class="flex gap-2">
+            <span class="w-6 h-6 bg-neutral-200 text-neutral-700 rounded-full flex items-center justify-center text-xs font-bold">3</span>
+            <div>
+              <h4 class="text-sm font-medium">体育赛事：国足4-0大胜越南</h4>
+              <p class="text-xs text-neutral-500">1.5万阅读</p>
+            </div>
+          </a>
+        </div>
+      </div>
+      
+      <div class="bg-white rounded-lg shadow-sm p-4">
+        <h3 class="text-base font-bold mb-3 flex items-center">
+          <i class="fa fa-play-circle text-secondary mr-2"></i>视频推荐
+        </h3>
+        <div class="space-y-3">
+          <a href="Desktop 2025.06.15 - 20.21.57.03.mp4" class="block">
+            <div class="relative rounded-lg overflow-hidden">
+              <img src="https://picsum.photos/400/225?random=21" alt="视频封面" class="w-full h-32 object-cover">
+              <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                <div class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
+                  <i class="fa fa-play text-white"></i>
+                </div>
+              </div>
+              <span class="absolute bottom-1 right-1 bg-black/70 text-white text-xs px-1.5 py-0.5 rounded">03:45</span>
+            </div>
+            <h4 class="text-sm font-medium mt-2">专访：气候变化对全球粮食安全的影响</h4>
+          </a>
+        </div>
+      </div>
+      
+      <div class="bg-primary rounded-lg shadow-sm p-4 text-white">
+        <h3 class="text-base font-bold mb-2">订阅新闻简报</h3>
+        <p class="text-white/80 text-sm mb-3">每周精选新闻，直接发送到您的邮箱</p>
+        <form class="space-y-2">
+          <input type="email" placeholder="您的邮箱地址" class="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white text-sm placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/30">
+          <button type="button" onclick="window.location.href='subscription_success.html'" class="w-full bg-secondary hover:bg-secondary/90 text-white font-medium py-2 px-4 rounded-lg transition-colors text-sm">
+            立即订阅
+          </button>
+        </form>
+        <p class="text-xs text-white/60 mt-2">我们尊重您的隐私</p>
+      </div>
+      
+      <section>
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-lg font-bold text-neutral-800 flex items-center">
+            <span class="w-1 h-4 bg-secondary mr-2"></span>特别专题
+          </h2>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-white rounded-lg overflow-hidden shadow-sm">
+            <div class="relative h-24">
+              <img src="https://picsum.photos/400/225?random=31" alt="科技创新专题" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+              <div class="absolute bottom-0 left-0 p-2 text-white">
+                <h3 class="text-xs font-bold">科技创新前沿</h3>
+              </div>
+            </div>
+            <div class="p-2">
+              <p class="text-xs text-neutral-500">12篇文章</p>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-lg overflow-hidden shadow-sm">
+            <div class="relative h-24">
+              <img src="https://picsum.photos/400/225?random=32" alt="经济发展专题" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+              <div class="absolute bottom-0 left-0 p-2 text-white">
+                <h3 class="text-xs font-bold">经济发展新格局</h3>
+              </div>
+            </div>
+            <div class="p-2">
+              <p class="text-xs text-neutral-500">18篇文章</p>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-lg overflow-hidden shadow-sm">
+            <div class="relative h-24">
+              <img src="https://picsum.photos/400/225?random=33" alt="文化遗产专题" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+              <div class="absolute bottom-0 left-0 p-2 text-white">
+                <h3 class="text-xs font-bold">文化遗产保护</h3>
+              </div>
+            </div>
+            <div class="p-2">
+              <p class="text-xs text-neutral-500">9篇文章</p>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-lg overflow-hidden shadow-sm">
+            <div class="relative h-24">
+              <img src="https://picsum.photos/400/225?random=34" alt="健康生活专题" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+              <div class="absolute bottom-0 left-0 p-2 text-white">
+                <h3 class="text-xs font-bold">健康生活方式</h3>
+              </div>
+            </div>
+            <div class="p-2">
+              <p class="text-xs text-neutral-500">15篇文章</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <section class="bg-primary rounded-xl p-4 text-white">
+        <div>
+          <h2 class="text-lg font-bold mb-2">获取每日精选新闻</h2>
+          <p class="text-white/80 text-sm mb-3">每天为您精选最重要的新闻内容</p>
+          <div class="flex space-x-3 mb-4">
+            <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
+              <i class="fa fa-weixin"></i>
+            </a>
+            <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
+              <i class="fa fa-weibo"></i>
+            </a>
+            <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
+              <i class="fa fa-twitter"></i>
+            </a>
+            <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
+              <i class="fa fa-youtube-play"></i>
+            </a>
+          </div>
+          <form class="flex">
+            <input type="email" placeholder="输入您的邮箱地址" class="flex-1 px-3 py-2 rounded-l-lg text-neutral-800 text-sm focus:outline-none">
+            <button type="submit" class="bg-secondary hover:bg-secondary/90 text-white font-medium py-2 px-4 rounded-r-lg text-sm">
+              订阅
+            </button>
+          </form>
+        </div>
+      </section>
+      
+      <section class="bg-white rounded-lg shadow-sm p-4">
+        <h3 class="text-base font-bold mb-3 flex items-center">
+          <i class="fa fa-info-circle text-secondary mr-2"></i>关于我们
+        </h3>
+        <p class="text-neutral-600 text-sm mb-3">这里是关于我们的介绍内容，可根据实际情况修改。</p>
+        <a href="software_download.html" class="bg-secondary hover:bg-secondary/90 text-white font-medium py-2 px-4 rounded-lg transition-colors text-sm">下载软件</a>
+      </section>
+    </div>
+  </main>
+  
+  <footer class="bg-neutral-800 text-white mt-6">
+    <div class="px-4 py-6">
+      <div class="grid grid-cols-2 gap-4 mb-4">
+        <div>
+          <h3 class="text-sm font-bold mb-2">栏目导航</h3>
+          <ul class="space-y-1">
+            <li><a href="#" class="text-neutral-400 text-xs">首页</a></li>
+            <li><a href="#" class="text-neutral-400 text-xs">国内新闻</a></li>
+            <li><a href="#" class="text-neutral-400 text-xs">国际新闻</a></li>
+            <li><a href="#" class="text-neutral-400 text-xs">财经资讯</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold mb-2">服务支持</h3>
+          <ul class="space-y-1">
+            <li><a href="#" class="text-neutral-400 text-xs">使用帮助</a></li>
+            <li><a href="#" class="text-neutral-400 text-xs">常见问题</a></li>
+            <li><a href="#" class="text-neutral-400 text-xs">意见反馈</a></li>
+            <li><a href="#" class="text-neutral-400 text-xs">联系我们</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-neutral-700 pt-4">
+        <p class="text-neutral-500 text-xs text-center">© 2025 环球新闻. 保留所有权利.</p>
+        <div class="flex justify-center space-x-4 mt-2">
+          <a href="#" class="text-neutral-500 text-xs">隐私政策</a>
+          <a href="#" class="text-neutral-500 text-xs">服务条款</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+  <script>
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuButton.addEventListener('click', () => {
+      if (mobileMenu.classList.contains('opacity-0')) {
+        mobileMenu.classList.remove('opacity-0', '-translate-y-full', 'pointer-events-none');
+        mobileMenu.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+        mobileMenuButton.innerHTML = '<i class="fa fa-times text-lg"></i>';
+      } else {
+        mobileMenu.classList.add('opacity-0', '-translate-y-full', 'pointer-events-none');
+        mobileMenu.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+        mobileMenuButton.innerHTML = '<i class="fa fa-bars text-lg"></i>';
+      }
+    });
+    
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('header');
+      if (window.scrollY > 50) {
+        header.classList.add('shadow-lg');
+      } else {
+        header.classList.remove('shadow-lg');
+      }
+    });
+    
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href'))?.scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>
